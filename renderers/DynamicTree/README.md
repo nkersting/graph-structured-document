@@ -1,6 +1,13 @@
 # Tree-Based Immersive Presentations — On-Prem Install
 
-Free, self-hosted build. No sign-in, no license key, no access code: start the server and open the app in a browser.
+<img width="1901" height="873" alt="image" src="https://github.com/user-attachments/assets/cc507c03-5834-49b1-93de-ff52b99ace85" />
+
+Features:
+- Simultaneous 2D / 3D view
+- Live editing
+- AI tree/branch generation
+- PPT import
+- Voiceover for Accessibility
 
 ## Requirements
 
