@@ -1,7 +1,9 @@
 # SimpleGraph
 
-A minimal, dependency-free renderer for Graph Structured Documents (`knowledge.json`) that shows
-the **whole graph**, not a tree. It's three static files (`index.html`, `app.js`, `styles.css`),
+<img width="1902" height="964" alt="image" src="https://github.com/user-attachments/assets/8b4675a2-ccc9-41d3-9165-c555c03b5936" />
+
+A minimal, dependency-free renderer for Graph Structured Documents (`knowledge.json`) that represent
+a **general graph**, i.e., not necessarily a tree. It's three static files (`index.html`, `app.js`, `styles.css`),
 with no build step and no install. Its detail panel works the same way as
 [SimpleTree](../SimpleTree/)'s.
 
