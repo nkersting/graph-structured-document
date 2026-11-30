@@ -1,6 +1,8 @@
-# Simple
+# SimpleTree
 
-A minimal, dependency-free renderer for Graph Structured Documents (`knowledge.json`).
+<img width="1690" height="925" alt="image" src="https://github.com/user-attachments/assets/3a2ceec7-6f7d-4643-9d3e-d585dc828608" />
+
+A minimal, dependency-free renderer for Graph Structured Documents (`knowledge.json`) with a strict tree structure.
 It's three static files (`index.html`, `app.js`, `styles.css`), with no build step and no install.
 
 - **Tree.** The graph is shown as a collapsible tree, a breadth-first spanning tree from
