@@ -1,5 +1,7 @@
 # SimpleTreeGraphic
 
+<img width="1900" height="926" alt="image" src="https://github.com/user-attachments/assets/a87d001e-e4f1-4a90-9f39-fe43592e9cb1" />
+
 A minimal, dependency-free renderer for Graph Structured Documents (`knowledge.json`). It works
 like [SimpleTree](../SimpleTree/), except the tree is drawn graphically, top-down like a decision
 tree, with the root at the top branching down to the leaves. It's three static files
