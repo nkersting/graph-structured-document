@@ -43,7 +43,7 @@ knowledge.json
 │   │   │        ├──notes
 │   │   │        ├──source url (optional)
 │   │   │        └──icon (optional)
-│   │   └── hints (optional)
+│   │   └── meta
 │   └── edges{}
 │       ├── key: source
 │           value: {key:target, value: { weight, relation(optional)}}
