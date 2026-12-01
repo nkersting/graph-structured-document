@@ -12,8 +12,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
-import { FunctionsHttpError } from "@supabase/supabase-js";
 import {
   parseCsv,
   convertBmRows,
@@ -23,7 +21,23 @@ import {
   type GeoHit,
 } from "@/lib/bm-to-objects";
 import { ingestObjects } from "@/lib/ingest-objects";
-import scaffoldAsset from "@/assets/knowledge-described-connections.json.asset.json";
+// Bundled from the project root so the scaffold loads without any hosted asset store.
+import scaffoldUrl from "../../knowledge-described-connections.json?url";
+
+/** POST to the local museum API; errors carry the server's message. */
+async function museumApi(body: Record<string, unknown>): Promise<{ data: any; error: string | null }> {
+  try {
+    const res = await fetch("/api/bm-museum", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => null);
+    return res.ok ? { data, error: null } : { data, error: data?.error ?? `HTTP ${res.status}` };
+  } catch (err) {
+    return { data: null, error: err instanceof Error ? err.message : String(err) };
+  }
+}
 
 interface MuseumQueryDialogProps {
   open: boolean;
@@ -77,12 +91,9 @@ export function MuseumQueryDialog({ open, onOpenChange, onLoaded }: MuseumQueryD
           key: geoKey(place, dept),
           box: DEPT_BOX[(dept || "").trim()],
         }));
-        const { data, error } = await supabase.functions.invoke("bm-museum", {
-          body: { action: "geocode", places: chunk },
-        });
+        const { data, error } = await museumApi({ action: "geocode", places: chunk });
         if (error) {
-          const details = error instanceof FunctionsHttpError ? await error.context.text() : error.message;
-          console.error("geocode failed:", details);
+          console.error("geocode failed:", error);
           toast.warning("Place lookup is unavailable, so objects will be placed without coordinates.");
           break;
         }
@@ -97,7 +108,7 @@ export function MuseumQueryDialog({ open, onOpenChange, onLoaded }: MuseumQueryD
 
       setStage("Building the knowledge tree…");
       setProgress(82);
-      const res = await fetch(scaffoldAsset.url);
+      const res = await fetch(scaffoldUrl);
       if (!res.ok) throw new Error("Could not load the world history scaffold.");
       const scaffold = await res.json();
       const { doc, matched, unmatched } = ingestObjects(scaffold, records);
@@ -130,13 +141,8 @@ export function MuseumQueryDialog({ open, onOpenChange, onLoaded }: MuseumQueryD
     setStage("Asking the British Museum for matching objects…");
     setProgress(5);
     try {
-      const { data, error } = await supabase.functions.invoke("bm-museum", {
-        body: { action: "csv", keyword },
-      });
-      if (error) {
-        const details = error instanceof FunctionsHttpError ? await error.context.text() : error.message;
-        console.error("bm csv failed:", details);
-      }
+      const { data, error } = await museumApi({ action: "csv", keyword });
+      if (error) console.error("bm csv failed:", error);
       if (data?.csv) {
         await buildFromCsv(data.csv);
         return;

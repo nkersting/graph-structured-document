@@ -1,5 +1,5 @@
 import { test, expect } from 'bun:test';
-import { readClaudeStream } from '../../supabase/functions/generate-knowledge/claude-stream';
+import { readClaudeStream } from '../../server/claude-stream';
 
 const encode = value => new TextEncoder().encode(value);
 test('checkpoints received output even when Claude stops sending bytes', async () => {

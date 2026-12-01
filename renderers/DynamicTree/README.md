@@ -24,7 +24,24 @@ cp .env.example .env
 npm install
 ```
 
-The `.env` file holds the app's Supabase and map settings. Without it the build succeeds but the app shows a blank page.
+Everything runs on your machine: the app and its small API server (AI generation and museum search) are served together by `npm start` or `npm run dev`. There is no hosted backend and no account to sign in to.
+
+### API keys
+
+Enter keys in the app under **Settings** (gear icon). They are saved in your browser only.
+
+- **Anthropic** (required for AI generation) and **Claude model** (default `claude-opus-5-5`)
+- **Pexels** (optional): photos for nodes
+- **OpenAI** (optional) and **OpenAI model** (default `gpt-6.2-astra`): finds real YouTube videos for some nodes using web search
+
+Optionally, put server-side defaults in a `.env.local` file next to `.env`. Settings in the app take priority:
+
+```bash
+ANTHROPIC_API_KEY=...
+PEXELS_API_KEY=...
+OPENAI_API_KEY=...
+GOOGLE_MAPS_API_KEY=...   # Geocoding API; places museum objects on the globe
+```
 
 ## Run
 
@@ -37,8 +54,10 @@ This builds the app and serves it at **http://localhost:5050**. Open that addres
 ### Development mode (live reload)
 
 ```bash
-npx vite --port 5050
+npm run dev
 ```
+
+Serves at **http://localhost:7500**.
 
 ### Make it reachable from other machines on your network
 
@@ -47,11 +66,11 @@ npm run build
 npx vite preview --port 5050 --strictPort --host 0.0.0.0
 ```
 
-Then open `http://<server-ip>:5050` from any machine on the network.
+Then open `http://<server-ip>:5050` from any machine on the network. Anyone who can reach it can use any keys you put in `.env.local`.
 
 ### Serve the built files with any web server
 
-`npm run build` writes a static site to `dist/`. You can serve it with nginx, Apache, IIS, etc. Configure the server so unknown paths return `index.html` (single-page app fallback), e.g. for nginx:
+`npm run build` writes a static site to `dist/`. You can serve it with nginx, Apache, IIS, etc., but AI generation and museum search need the local API server, so they only work under `npm start` or `npm run dev`. Configure the server so unknown paths return `index.html` (single-page app fallback), e.g. for nginx:
 
 ```nginx
 server {
@@ -91,7 +110,8 @@ The default edge format preserves weight, relation and note attributes. Optional
 
 ## Notes
 
-- AI topic generation and museum collection search use online services, so they need an internet connection. Everything else (viewing, editing, 2D/3D navigation, PowerPoint import) runs locally.
+- AI topic generation and museum collection search call online services (Anthropic, OpenAI, Pexels, the British Museum, Google Maps) from your machine, so they need an internet connection. Everything else (viewing, editing, 2D/3D navigation, PowerPoint import) works offline.
+- Generation jobs are kept in memory, so restarting the server cancels any generation in progress.
 - Port in use? Change `5050` in the `start` script in `package.json`.
 
 ## Troubleshooting

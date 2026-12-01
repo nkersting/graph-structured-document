@@ -131,6 +131,15 @@ function KnowledgeNodeComponent({ data }: { data: any }) {
             onClick={handleNodeClick}
           >
             {data.label}
+            {isSelected && (
+              // Selected for generation: a blue border that shows even when the node is focused or a search match
+              <span
+                aria-hidden
+                data-testid="node-selected-ring"
+                className="pointer-events-none absolute rounded-full"
+                style={{ inset: -7, border: '4px solid #2563eb', boxShadow: '0 0 0 2px #ffffff' }}
+              />
+            )}
           </div>
         </TooltipTrigger>
         <TooltipContent>{data.label}</TooltipContent>

@@ -235,7 +235,7 @@
         "id": "76c09942-48e0-5e30-8204-2b8878f242ea",
         "name": "Safety ~ Classical Physics",
         "title": "Safety ~ Classical Physics",
-        "weight": 30,
+        "weight": 50,
         "description": "Now I want to say one more thing about Safety from the perspective of a Physicist. And that is that many of the things we associate with Safety, like determinism, reproducibility, stability, are central tenets of Classical Physics.",
         "content": [
           {
@@ -292,7 +292,7 @@
         "id": "04edcbf2-4965-5ae6-b341-e8c0c0de4995",
         "name": "Motivation/Urgency",
         "title": "Motivation/Urgency",
-        "weight": 90,
+        "weight": 50,
         "description": "So anyways what's the Urgency here? Why should we be very, very motivated to discuss this?",
         "content": []
       },
@@ -300,7 +300,7 @@
         "id": "e0d399fb-122f-5e83-9c90-cb940530d251",
         "name": "The next ChatGPT Moment",
         "title": "The next ChatGPT Moment",
-        "weight": 70,
+        "weight": 25,
         "description": "Well I ask you, how many of you were taken surprise by ChatGPT? Just by show of hands or comments. And how many of you are still struggling to keep up with it? Well what if this talk was being given 5 years ago and I told you the ChatGPT moment was coming? Wouldn't you have liked to know that? ",
         "content": [
           {
@@ -348,7 +348,7 @@
         "id": "3969fd3c-2b5f-5755-b59c-9cf95e8c11ed",
         "name": "Robo Moment",
         "title": "Robo Moment",
-        "weight": 60,
+        "weight": 13,
         "description": "Well with that in mind get ready for the next big revolution, what I call the Robo Moment --- this is going to rock the very foundations of society 100x or more than chatGPT did. We're going to suddenly have robots in the home, robots at work, robots on the street. Everywhere. ",
         "content": [
           {
@@ -393,7 +393,7 @@
         "id": "691eb1a7-39e6-5461-bfac-1dd53698ef1b",
         "name": "AI-Robo Precursors",
         "title": "AI-Robo Precursors",
-        "weight": 50,
+        "weight": 13,
         "description": "And like with ChatGPT there are warning signs and precursors right now if you look. I mean it's really hard to imagine things progressing more efficiently than they are now. ",
         "content": [
           {
@@ -462,7 +462,7 @@
         "id": "7f834a3c-40ed-5350-8968-3ecace770491",
         "name": "Humanoid Robots",
         "title": "Humanoid Robots",
-        "weight": 70,
+        "weight": 25,
         "description": "And humanoid robots have been developing very noticeably, maybe because we're more attuned or perhaps threatened by it.",
         "content": [
           {
@@ -519,7 +519,7 @@
         "id": "d6010587-84f6-5d13-82eb-e7cd1b4201d5",
         "name": "Why Humanoid?",
         "title": "Why Humanoid?",
-        "weight": 30,
+        "weight": 13,
         "description": "But why the focus on humanoid robots anyways? Well humans have been debating this for as long as we've had the word robotics, which Isaac Asimov invented by the way early last century, and in one of his books he even spells out the logic in favor of humanoid vs. specialized robots.",
         "content": [
           {
@@ -552,7 +552,7 @@
         "id": "53626116-39de-563c-8bba-eb72519cb064",
         "name": "Robotic Rights",
         "title": "Robotic Rights",
-        "weight": 20,
+        "weight": 13,
         "description": "Now that being said about the inevitability of humanoid robots, we will have a pandoras box to deal with in terms of robotic rights and priveleges. I recently chatted with a fellow at the UN who told me they are indeed working on a Universal Declaration of Robotic Rights. I mean look at how we treat robots today: ",
         "content": [
           {
@@ -600,7 +600,7 @@
         "id": "a3e3c838-5873-5855-8b74-1b855a809189",
         "name": "Aliens",
         "title": "Aliens",
-        "weight": 30,
+        "weight": 25,
         "description": "Now I won't delve too much into this possibility, except to point out that there's an excellent argument, again from Asimov, that if and when we make contact with an intelligent alient civilization, it will probably be not with them, but their robots.",
         "content": [
           {
@@ -672,7 +672,7 @@
         "id": "73a791ba-c64b-5759-acf3-fa91803bfbe9",
         "name": "What if we don't deal with this?",
         "title": "What if we don't deal with this?",
-        "weight": 10,
+        "weight": 25,
         "description": "Now finally I want to spend even less time on this; I just cover apathy for completeness sake.",
         "content": [
           {
@@ -708,7 +708,7 @@
         "id": "ba9e709c-5521-5893-bd6e-d64a7774442c",
         "name": "How do we deal with this?",
         "title": "How do we deal with this?",
-        "weight": 60,
+        "weight": 25,
         "description": "Next I'm going to dive into practical ways we can deal with the impending robotic revolution, and as you see we're sort of in the second big branch of this talk.",
         "content": []
       },
@@ -716,7 +716,7 @@
         "id": "aaa98146-2a1f-5caa-9506-a0a51c4a8662",
         "name": "Controls, Bounds, Accountability",
         "title": "Controls, Bounds, Accountability",
-        "weight": 50,
+        "weight": 13,
         "description": "Well you've probably already read a lot about these words: Controls and Bounds (or guardrails) and Accountability, central tenets of Responsible AI. But you know, Responsible AI can have a nebulous air to it, so what can you really do about it?",
         "content": []
       },
@@ -724,7 +724,7 @@
         "id": "ead196d9-897e-5c19-af86-fdeee8285f33",
         "name": "Governance",
         "title": "Governance",
-        "weight": 20,
+        "weight": 6,
         "description": "",
         "content": [
           {
@@ -784,7 +784,7 @@
         "id": "e57b9216-4c5a-5749-990a-1c80c0467d07",
         "name": "IronAction AI",
         "title": "IronAction AI",
-        "weight": 30,
+        "weight": 6,
         "description": "So a bit of a pitch for myself here, IronAction is about keeping AI in line with rock solid, well iron solid, mathematical principles. Because I believe at the end of the day, truth and righteousness is mathematical, so let's see if we can find a suitable mathematical framework to keep AI in line. ",
         "content": [
           {
@@ -868,7 +868,7 @@
         "id": "bcc533fa-ac7b-568f-97d7-89098f26b380",
         "name": "Explainable AI",
         "title": "Explainable AI",
-        "weight": 50,
+        "weight": 6,
         "description": "Now another thing we can do to help stay in control is make sure that we understand the reason  behind any AI decisions",
         "content": []
       },
@@ -876,7 +876,7 @@
         "id": "db1a95be-3d59-5868-aa09-26312f2b1735",
         "name": "XAI",
         "title": "XAI",
-        "weight": 20,
+        "weight": 3,
         "description": "This has been dubbed XAI in the literature, and is a rapidly burgeoning field of itself.",
         "content": [
           {
@@ -945,7 +945,7 @@
         "id": "628a2777-4f65-5616-98e1-c244ee2a2063",
         "name": "How do you want them to explain?",
         "title": "How do you want them to explain?",
-        "weight": 20,
+        "weight": 3,
         "description": "I'll just note here that two traditional tests of explainability, the Chinese Room and the Turing Test, have both become outdated or moot thought experiments in the face of recent rapid LLM progress.",
         "content": [
           {
@@ -978,7 +978,7 @@
         "id": "e05f0575-13fe-54f4-b064-9b567ba5ed9a",
         "name": "The Chinese Room",
         "title": "The Chinese Room",
-        "weight": 10,
+        "weight": 2,
         "description": "",
         "content": [
           {
@@ -1014,7 +1014,7 @@
         "id": "e4974d9d-37c6-5169-beb6-e1a4a445cffa",
         "name": "The Turing Test",
         "title": "The Turing Test",
-        "weight": 10,
+        "weight": 2,
         "description": "",
         "content": [
           {
@@ -1050,7 +1050,7 @@
         "id": "aa92c14c-768f-517f-b64f-b637b81c9c78",
         "name": "Do LLMs Think?",
         "title": "Do LLMs Think?",
-        "weight": 40,
+        "weight": 3,
         "description": "But they do set up the interesting philosophical question of whether LLMs actually think, which is interesting to me only because I see at least two promising mathematical directions that provide some positive evidence for this",
         "content": [
           {
@@ -1086,7 +1086,7 @@
         "id": "469e9dd4-6a8a-5bac-8a0e-b86ce983efc9",
         "name": "Grokking",
         "title": "Grokking",
-        "weight": 10,
+        "weight": 2,
         "description": "",
         "content": [
           {
@@ -1122,7 +1122,7 @@
         "id": "98948e6e-2c80-5631-b694-7646abe2e687",
         "name": "Interpolation Power",
         "title": "Interpolation Power",
-        "weight": 30,
+        "weight": 2,
         "description": "Then you have another effect that has been emerging for a number of years, which is that when you cast words into numbers, there is a sort of interpolative logic that emerges as a de facto simulation of thought'.",
         "content": [
           {
@@ -1161,7 +1161,7 @@
         "id": "2f8d9db8-134f-5eec-a164-d9964a787069",
         "name": "LLM Hallucination",
         "title": "LLM Hallucination",
-        "weight": 40,
+        "weight": 3,
         "description": "But now speaking of Truth, let's consider the opposite, which has become known as Hallucination. It's not an ideal term, but it basically stands for at least two kinds of false information: 1. when the LLM is so confident it knows the answer but really it has no knowledge about the topic and is just making stuff up, and 2. when the LLM should have the information it needs but gives you garbage instead. Either one of these possibilities is straying from the manifold of truth, which however, is also trained on garbage, also gives you a third type of hallucination where the LLM is just telling you what you trained it on, so I'm sure you've heard the phrase 'garbage in, garbage out'. ",
         "content": [
           {
@@ -1221,7 +1221,7 @@
         "id": "def2daf6-35f0-564c-a1b0-1aaf03fe132e",
         "name": "Stability as a Proxy for Trustworthiness",
         "title": "Stability as a Proxy for Trustworthiness",
-        "weight": 20,
+        "weight": 2,
         "description": "Now we've seen this before, Stability being a proxy for Explainability, for LLMs this translates to hallucination detection. So how does this work?",
         "content": [
           {
@@ -1317,7 +1317,7 @@
         "id": "83aa560e-2eeb-5d98-9486-8220053a157c",
         "name": "AI Alignment",
         "title": "AI Alignment",
-        "weight": 30,
+        "weight": 3,
         "description": "Now there are a few more nodes here I'm just going to gloss over, we can come back to them if you'd like to ask questions afterwards, but 'The Alignment Problem', highly recommend this book because it really talks about what do we really want from AI, and it isn't all that trivial. And these other topics again I'm just going to flash by in the interest of time. But again feel free to ask about them in the QA afterwards.",
         "content": [
           {
@@ -1338,7 +1338,7 @@
         "id": "bbd24471-109d-562f-832f-fe1370e6a90f",
         "name": "AI Ethics",
         "title": "AI Ethics",
-        "weight": 10,
+        "weight": 3,
         "description": "",
         "content": [
           {
@@ -1359,7 +1359,7 @@
         "id": "883754c1-853f-59f8-ae1d-a9fa64e4fe32",
         "name": "Positronic Brain Shutoffs",
         "title": "Positronic Brain Shutoffs",
-        "weight": 10,
+        "weight": 3,
         "description": "",
         "content": [
           {
@@ -1380,7 +1380,7 @@
         "id": "30568896-1c0b-5787-b887-ce13fec10eb6",
         "name": "Regulation",
         "title": "Regulation",
-        "weight": 10,
+        "weight": 3,
         "description": "",
         "content": [
           {
@@ -1401,7 +1401,7 @@
         "id": "a0dd1f86-eee2-5ff7-ab1b-d9f13b3e18fe",
         "name": "MCP Agentic AI",
         "title": "MCP Agentic AI",
-        "weight": 10,
+        "weight": 13,
         "description": "OK now remember, we're still talking about how to deal with this coming revolution, and so far we've emphasized very control-oriented things. Now what about other ways to deal with it?",
         "content": [
           {
@@ -1440,7 +1440,7 @@
         "id": "dc6c12c6-9a34-5b8a-a671-7289db2416fc",
         "name": "Integration",
         "title": "Integration",
-        "weight": 40,
+        "weight": 13,
         "description": "But now aside from directly contributing to this revolution with your development skills making an MCP server, there are other things which will be, perhaps, more passive.",
         "content": [
           {
@@ -1461,7 +1461,7 @@
         "id": "786256bb-e897-5013-8af0-4393f652043f",
         "name": "Historical Precedent",
         "title": "Historical Precedent",
-        "weight": 20,
+        "weight": 6,
         "description": "I mean look at the precedent, we've been preparing for this all along with prosthetic limbs, artificial hearts, and now ChatGPT is doing most of your work for you by now, right? It's part of you.",
         "content": [
           {
@@ -1506,7 +1506,7 @@
         "id": "6a2ce80e-7b3a-5de9-830d-5675291a7425",
         "name": "The Remedy to Superintelligence",
         "title": "The Remedy to Superintelligence",
-        "weight": 20,
+        "weight": 6,
         "description": "Now there's plenty of negative press about the AI Doomsday, Nick Bostrom's book comes to mind, and check out All Tomorrows for some truly horrific science fiction",
         "content": [
           {
@@ -1578,7 +1578,7 @@
         "id": "8d1bef83-c497-5028-97b2-a61f0a4e2ddf",
         "name": "Optimizing Ourselves",
         "title": "Optimizing Ourselves",
-        "weight": 10,
+        "weight": 3,
         "description": "On that note, there is plenty of discourse on this topic, see for example this 8 hour video ... no really it's worth watching, it's quite good.",
         "content": [
           {
@@ -1623,7 +1623,7 @@
         "id": "06f81e76-d7eb-5e25-9d1d-8e3da65762a7",
         "name": "An LLM for Motion?",
         "title": "An LLM for Motion?",
-        "weight": 10,
+        "weight": 3,
         "description": "Another idea under my active research is developing a ChatGPT for Motion, if you will. Partly because I believe we can teach robots how to move more efficiently this way in say collaborative 3D printing, but also because this will also give us ideas on how to move efficiently, either in artistic domains like dance or more practical ones like martial arts and motion in life. ",
         "content": [
           {
@@ -1692,7 +1692,7 @@
         "id": "6881e8fc-ab58-5f21-a7fa-f5879c3c064d",
         "name": "Losing Control",
         "title": "Losing Control",
-        "weight": 20,
+        "weight": 13,
         "description": "Finally, remembering we're considering ways of dealing with the coming Robo Moment, we look at controls and positive contributions, well there are negative and apathetic possibilities as well, either something Matrix-like, Chaos, or perhaps just acceptance of AI as the new master or God. But I think that's all a little extreme, so what's my real Proposition here?",
         "content": [
           {
@@ -1737,7 +1737,7 @@
         "id": "054c5077-4141-53b1-860c-c6176c4bcce4",
         "name": "Religion, Acceptance",
         "title": "Religion, Acceptance",
-        "weight": 10,
+        "weight": 13,
         "description": "",
         "content": [
           {
@@ -1785,7 +1785,7 @@
         "id": "94175908-3000-55b6-947c-b00a02695169",
         "name": "Proposal",
         "title": "Proposal",
-        "weight": 90,
+        "weight": 50,
         "description": "So what's my Proposal?",
         "content": []
       },
@@ -1793,7 +1793,7 @@
         "id": "c81dada8-11fb-58f1-a827-fd345c441399",
         "name": "natural safeguards",
         "title": "natural safeguards",
-        "weight": 50,
+        "weight": 25,
         "description": " First of all, it's important to remember that Humans are still in control, so we have first-movers advantage. In order to safely integrate AI into our society, let's apply natural safeguards, things that can't really fail, because AI has no way to change physics.",
         "content": [
           {
@@ -1838,7 +1838,7 @@
         "id": "76789c91-22ae-5808-a151-2e87a880e607",
         "name": "low-tech",
         "title": "low-tech",
-        "weight": 50,
+        "weight": 25,
         "description": "Remember my other maxim, A Backup Plan for Everything. Well, keep low-tech around. Because if AI fails, every other high-tech system will be unreliable. Only the ancient technology will be resistant.",
         "content": [
           {
@@ -1874,7 +1874,7 @@
         "id": "210d25c5-8b72-5de1-ac30-d8c3ed351377",
         "name": "kung-fu",
         "title": "kung-fu",
-        "weight": 50,
+        "weight": 25,
         "description": "Finally, and this is no joke, Kung-fu, not just the martial art but the spirit to do good, that is tantamount to my principle of Loose Coupling --- AI may fail in a million ways, but you keep the core goal of doing good, and being efficient, that will smooth over any hiccups in development.",
         "content": [
           {
@@ -1919,7 +1919,7 @@
         "id": "d1977633-0041-564b-9bfa-c13e01b1ff44",
         "name": "communication",
         "title": "communication",
-        "weight": 50,
+        "weight": 25,
         "description": "Next we have to pay careful attention to how we communicate. Because let's not forget communication is central to humanity's progress throughout the millenia, from the spoken word, to the invention of writing, telegraph, telephone, and internet. We are a species that massively benefits from sharing ideas, and conversely atropies when we can't. But in the AI age we need to safeguard Privacy, Security, and Integrity. ",
         "content": [
           {
@@ -2036,7 +2036,7 @@
         "id": "44f25a52-a9b1-5077-9499-be8401272e34",
         "name": "Privacy",
         "title": "Privacy",
-        "weight": 30,
+        "weight": 13,
         "description": "Privacy is paramount in my mind -- historically we have safeguarded intellectual property from other humans, with a legal system to uphold that, but who's going to defend us if critical information is leaked to AI? Chances are that would lead to immediate loss of privacy with no one held accountable, at best, and at worst it could enable AI to monitor us and optimize its own survival over ours. Aside from low-tech solutions we mentioned earlier (like passing hand-written notes), do we also have technological solutions? ",
         "content": [
           {
@@ -2072,7 +2072,7 @@
         "id": "02779720-a2a6-5974-ae95-c90433f71dc5",
         "name": "Security",
         "title": "Security",
-        "weight": 30,
+        "weight": 13,
         "description": "",
         "content": [
           {
@@ -2105,7 +2105,7 @@
         "id": "0c37a981-9e72-5359-acb4-f4bd63f57c3d",
         "name": "Integrity",
         "title": "Integrity",
-        "weight": 30,
+        "weight": 13,
         "description": "",
         "content": [
           {
@@ -2138,7 +2138,7 @@
         "id": "6fe8b5b6-9c56-55fe-abb2-4d3674a917fc",
         "name": "P2P",
         "title": "P2P",
-        "weight": 30,
+        "weight": 13,
         "description": "Another aspect of communication I want to stress is moving away from centralized compute. P2P is a trend which has been gaining speed in recent years, as we find monolithic datacenters are becoming harder to pay for and also provide single points of failure. P2P avoid those problems and we see signs that, for example SLMs are just as good or better than LLMs on benchmarks, and especially with cost factored in. There are many exciting directions in P2P which are proving themselves quite worthy.",
         "content": [
           {
@@ -2198,7 +2198,7 @@
         "id": "6c60565b-8277-571d-9217-9fc2fd8a304b",
         "name": "Virtual Currency",
         "title": "Virtual Currency",
-        "weight": 5,
+        "weight": 6,
         "description": "",
         "content": [
           {
@@ -2255,7 +2255,7 @@
         "id": "c2d2de6c-5c4a-5f21-b669-1a8c5e121caa",
         "name": "Distributed Compute",
         "title": "Distributed Compute",
-        "weight": 5,
+        "weight": 6,
         "description": "And with Distributed Computation, you have the classical example of the SETI project, where everyone's home computer can help find extraterrestrial Life. But it may not be the wisest thing.  You have of course Distributed Storage which has been around a while, but oh how crucial it is! And Federated Learning is making headwinds, for example NVIDIA's Flare library. ",
         "content": [
           {
@@ -2300,7 +2300,7 @@
         "id": "ef1796a7-36c4-5699-bffc-fea80f2b4677",
         "name": "Digital Democracy",
         "title": "Digital Democracy",
-        "weight": 3,
+        "weight": 6,
         "description": "And don't forget, the Internet was probably the first P2P egalatarian network, nobody denies it is a great thing. And we all have smartphones and this is really the Edge Compute revolution. Of course there is always some doubt whether Pure Democracy is really stable on huge scales (in fact the Greeks probably never imagined it going beyond 500-people communities), and would be shocked that the US still functions.",
         "content": [
           {
@@ -2345,7 +2345,7 @@
         "id": "07c16444-63c7-5d8a-95f9-fe71434105f7",
         "name": "New Methods from AI",
         "title": "New Methods from AI",
-        "weight": 10,
+        "weight": 13,
         "description": "Finally, don't forget that AI itself may give us new ways to communicate. This presentation for example.",
         "content": [
           {
@@ -2366,7 +2366,7 @@
         "id": "093864ec-ff90-5729-9046-e7ee773206f5",
         "name": "This Talk",
         "title": "This Talk",
-        "weight": 5,
+        "weight": 6,
         "description": "",
         "content": [
           {
@@ -2414,7 +2414,7 @@
         "id": "c7888197-7471-52e6-b656-3f823133fff4",
         "name": "Human Industry",
         "title": "Human Industry",
-        "weight": 50,
+        "weight": 25,
         "description": "Now getting on to the last part of my proposal: Human Industry",
         "content": [
           {
@@ -2459,7 +2459,7 @@
         "id": "6793f791-88bc-5a0a-bbba-10581005d2bf",
         "name": "Humane => Progress",
         "title": "Humane => Progress",
-        "weight": 50,
+        "weight": 13,
         "description": "Now requiring our activity be Human is also something of a Tautology --- if it weren't, if we treated ourselves like these prisoners all the time, and trashed our environment everywhere so we lived in filth, obviously that's not human and no one is going to tolerate that. But it's best to recognize it before it happens, and prevent it. Like you recognize the stove is hot before putting your hand on it.",
         "content": [
           {
@@ -2504,7 +2504,7 @@
         "id": "29bd6fa7-2a39-53a9-ab6b-3c8e418ec385",
         "name": "Variety",
         "title": "Variety",
-        "weight": 20,
+        "weight": 13,
         "description": "Now, Human activity isn't just blind altruism. We like Variety. In fact we NEED this to function, I believe. So what is Variety and how do we recognize it?",
         "content": [
           {
@@ -2543,7 +2543,7 @@
         "id": "27c75eda-4e46-589d-8bae-74f610b1f6ac",
         "name": "Art",
         "title": "Art",
-        "weight": 30,
+        "weight": 13,
         "description": "For one thing, Art. Now, I wrote a short treatise on what is Art, Science, and Math. Because they're all related. Art is arbitrariness. The Mona Lisa is Art becuase you can change her a little bit and it is still acceptable. Math is the opposite. You can't change the Pythagorean Theorem, not one iota. And Science is the process of Art becoming Math. If you haven't read Robert Persig's book, a classic, well it's similarly confirming this: Art is anything you put your mind to that has space to explore; and that's why we have so many title like 'zen and the art of xyz'. ",
         "content": [
           {
@@ -2618,7 +2618,7 @@
         "id": "e8f475f4-1e60-5701-9b74-5a70b85fa50a",
         "name": "Music",
         "title": "Music",
-        "weight": 20,
+        "weight": 6,
         "description": "",
         "content": [
           {
@@ -2699,7 +2699,7 @@
         "id": "b40cf44b-bdf0-5509-bf71-3a032d644649",
         "name": "Literature",
         "title": "Literature",
-        "weight": 20,
+        "weight": 6,
         "description": "",
         "content": [
           {
@@ -2768,7 +2768,7 @@
         "id": "aa97afb0-4b69-58f3-8fdb-05e3020cff66",
         "name": "Visual Arts",
         "title": "Visual Arts",
-        "weight": 20,
+        "weight": 6,
         "description": "",
         "content": [
           {
@@ -2849,7 +2849,7 @@
         "id": "c3be617b-ed81-5da4-98b2-f219e10aff6a",
         "name": "Performing Arts",
         "title": "Performing Arts",
-        "weight": 20,
+        "weight": 6,
         "description": "",
         "content": [
           {
@@ -2930,7 +2930,7 @@
         "id": "999a556e-90a9-5d33-8025-8153ea9af50f",
         "name": "Infinite Arts",
         "title": "Infinite Arts",
-        "weight": 20,
+        "weight": 6,
         "description": "",
         "content": [
           {
@@ -2975,7 +2975,7 @@
         "id": "a4bc60a9-c605-55fa-b467-f5296de4ca31",
         "name": "Art is Satisfying",
         "title": "Art is Satisfying",
-        "weight": 20,
+        "weight": 6,
         "description": "But basically, you know Art is satisfying. Who ever has regrets about visiting an Art gallery or attending a concert? Chances are it opened up your mind to new avenues. And I think this is about freedom, to show you are not just an algorithm in a machine, you have to try something new.",
         "content": [
           {
@@ -3017,10 +3017,192 @@
         ]
       },
       {
+        "id": "df157ad9-2c6d-4e9a-9e26-3fc784a2036d",
+        "name": "The Psychology of Aesthetic Pleasure",
+        "title": "The Psychology of Aesthetic Pleasure",
+        "weight": 3,
+        "description": "So why does art feel so good? Neuroscientists have started looking at this, and when people look at artworks they find beautiful, the reward centres of the brain light up, the same circuits involved in food, music and social connection. That's the field called neuroaesthetics. It suggests the satisfaction you get from art isn't a luxury or a cultural affectation. It's wired into how we process the world. And digital art taps into exactly the same circuitry, whether you're scrolling through generative pieces or standing in an immersive projection room.",
+        "content": [
+          {
+            "id": "b4ae676a-3996-43f8-825f-dfa69d67a63b",
+            "name": "Neuroaesthetics",
+            "weight": 1,
+            "type": "",
+            "properties": {
+              "icon": "https://images.pexels.com/photos/9228397/pexels-photo-9228397.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+              "title": "Neuroaesthetics — Your brain on art",
+              "notes": "Neuroaesthetics studies what happens in the brain when we experience art. Researchers like Semir Zeki have used brain imaging to show that the orbitofrontal cortex, a region tied to reward and valuation, is active when we judge something beautiful. That gives a biological footing to the idea that art is satisfying.\n\n⦿ Brain imaging studies link aesthetic experiences to reward-related regions\n\n⦿ Beauty, novelty and meaning all contribute to pleasure\n\n⦿ The response is similar whether the medium is physical or digital",
+              "source_url": "https://en.wikipedia.org/wiki/Neuroesthetics"
+            }
+          },
+          {
+            "id": "ee85b729-052e-4a47-be9f-ee4684d11754",
+            "name": "Flow State",
+            "weight": 1,
+            "type": "",
+            "properties": {
+              "icon": "https://images.pexels.com/photos/34627106/pexels-photo-34627106.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+              "title": "Flow State — Satisfaction in making, not just viewing",
+              "notes": "It's not only looking at art that satisfies. Making it can put you into what psychologists call flow, a state where time disappears and you're completely absorbed. Digital art tools, with instant undo and endless canvases, make it easier for beginners to reach that state.\n\n⦿ Coined by psychologist Mihaly Csikszentmihalyi\n\n⦿ Total absorption in a challenging, creative task\n\n⦿ Digital tools lower the barrier to entering flow",
+              "source_url": "https://en.wikipedia.org/wiki/Flow_(psychology)"
+            }
+          }
+        ],
+        "icon": "https://images.pexels.com/photos/32215681/pexels-photo-32215681.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+      },
+      {
+        "id": "4327494d-03f3-4f7d-9953-e721e9736a37",
+        "name": "Breaking the Algorithm",
+        "title": "Breaking the Algorithm",
+        "weight": 3,
+        "description": "I said earlier that art is about showing you're not just an algorithm in a machine. There's a real irony here, because so much of our daily life is now shaped by recommendation algorithms. They decide what music we hear and what images we see, and they keep feeding us more of what we already liked. Art is one of the few places where we deliberately seek out the unexpected. When you choose to try something new, a strange exhibition or a genre you've never heard, you're stepping outside the feedback loop. That's freedom in a very practical, modern sense.",
+        "content": [
+          {
+            "id": "79829a1e-7c50-4c3b-9d85-abd3542faae7",
+            "name": "The Filter Bubble",
+            "weight": 1,
+            "type": "",
+            "properties": {
+              "icon": "https://images.pexels.com/photos/364495/pexels-photo-364495.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+              "title": "The Filter Bubble — When algorithms narrow our taste",
+              "notes": "The filter bubble describes how personalised feeds keep showing us more of the same. Over time our cultural diet can shrink without us noticing. Seeking out art that surprises or even confuses us is a way of popping that bubble.\n\n⦿ Term popularised by Eli Pariser\n\n⦿ Personalisation can trap us in familiar content\n\n⦿ Art invites deliberate exposure to the unfamiliar",
+              "source_url": "https://en.wikipedia.org/wiki/Filter_bubble"
+            }
+          },
+          {
+            "id": "a7de6cdd-c01f-41af-b168-d7e350594616",
+            "name": "Prove Your Freedom",
+            "weight": 1,
+            "type": "",
+            "properties": {
+              "icon": "https://images.pexels.com/photos/8468321/pexels-photo-8468321.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+              "title": "Prove Your Freedom — Try something new",
+              "notes": "The practical challenge is simple: once a week, choose something the algorithm wouldn't have chosen for you. That small act of curiosity is what separates a person from a prediction.\n\n⦿ Visit a gallery you'd normally skip\n\n⦿ Listen to an artist outside your playlist\n\n⦿ Make something, even badly",
+              "source_url": ""
+            }
+          }
+        ],
+        "icon": "https://images.pexels.com/photos/20102082/pexels-photo-20102082.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+      },
+      {
+        "id": "5b136ee9-a484-4b9a-99f3-f5193d56b394",
+        "name": "Immersive Digital Galleries",
+        "title": "Immersive Digital Galleries",
+        "weight": 3,
+        "description": "The art gallery itself is being reinvented. Spaces like teamLab in Tokyo or the immersive Van Gogh exhibitions have turned galleries into environments you walk through rather than walls you look at. The art responds to your movement and surrounds you with sound and light. For a lot of people who found traditional galleries intimidating, these spaces have been a gateway. They take the satisfaction of a gallery visit and make it physical, social and participatory.",
+        "content": [
+          {
+            "id": "38e0946d-479c-4961-8045-a129ca790fc1",
+            "name": "teamLab",
+            "weight": 1,
+            "type": "",
+            "properties": {
+              "icon": "https://images.pexels.com/photos/39622699/pexels-photo-39622699.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+              "title": "teamLab — Art without boundaries",
+              "notes": "teamLab is an art collective of artists, programmers and engineers. Their installations blur the line between viewer and artwork, because your presence changes what you see.\n\n⦿ Japanese interdisciplinary art collective\n\n⦿ Interactive, room-scale digital installations\n\n⦿ Artworks move between rooms and react to visitors",
+              "source_url": "https://en.wikipedia.org/wiki/TeamLab"
+            }
+          },
+          {
+            "id": "3bbe25ab-1ed2-4d65-9b30-3a48a2cb8084",
+            "name": "Projection-Based Exhibitions",
+            "weight": 1,
+            "type": "",
+            "properties": {
+              "icon": "https://images.pexels.com/photos/15564467/pexels-photo-15564467.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+              "title": "Projection-Based Exhibitions — Classic art, new experience",
+              "notes": "Immersive exhibitions project classic works like Van Gogh's paintings at enormous scale. Critics argue they trade quiet contemplation for spectacle. But they've brought millions of new visitors into contact with art, and that counts for something.\n\n⦿ Famous paintings animated across entire rooms\n\n⦿ Draws audiences who rarely visit museums\n\n⦿ Debate: spectacle versus contemplation",
+              "source_url": ""
+            }
+          }
+        ],
+        "icon": "https://images.pexels.com/photos/12740354/pexels-photo-12740354.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+      },
+      {
+        "id": "e002b5da-d999-4300-a16e-441be8669c13",
+        "name": "Live Visuals and the Concert Experience",
+        "title": "Live Visuals and the Concert Experience",
+        "weight": 3,
+        "description": "Think about the last big concert you went to. Chances are the visuals were almost as important as the music. Digital artists now perform alongside musicians, generating visuals in real time that respond to the sound. VJing, audio-reactive graphics and massive LED stages have made concerts into total art experiences. It's a good example of how digital art doesn't just live on a screen at home. It's part of those shared moments nobody ever regrets.",
+        "content": [
+          {
+            "id": "3e865744-ff4a-464c-b241-979bd257a5d9",
+            "name": "VJing",
+            "weight": 1,
+            "type": "",
+            "properties": {
+              "icon": "https://images.pexels.com/photos/18337643/pexels-photo-18337643.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+              "title": "VJing — Visual performance in real time",
+              "notes": "A VJ, or visual jockey, does with images what a DJ does with sound, mixing and manipulating visuals live. It's improvisational and different every night, which is part of the thrill.\n\n⦿ Live mixing of video and generative graphics\n\n⦿ Synchronised with music and audience energy\n\n⦿ Tools include TouchDesigner, Resolume and custom code",
+              "source_url": "https://en.wikipedia.org/wiki/VJing"
+            }
+          },
+          {
+            "id": "a19b4f65-c82d-4c87-abb8-b6e739505c40",
+            "name": "Audio-Reactive Art",
+            "weight": 1,
+            "type": "",
+            "properties": {
+              "icon": "https://images.pexels.com/photos/7174023/pexels-photo-7174023.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+              "title": "Audio-Reactive Art — Seeing the sound",
+              "notes": "Audio-reactive art takes data from the music, like bass hits or pitch, and turns it into motion and colour. It gives the audience a way to see the music, which deepens the emotional impact.\n\n⦿ Visuals driven by frequency, rhythm and volume\n\n⦿ Creates a sense of synaesthesia\n\n⦿ Accessible entry point for new digital artists",
+              "source_url": ""
+            }
+          }
+        ],
+        "icon": "https://images.pexels.com/photos/7081159/pexels-photo-7081159.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+      },
+      {
+        "id": "cd54d5c4-60fa-4801-a0f7-d01b05420709",
+        "name": "Art as Wellbeing",
+        "title": "Art as Wellbeing",
+        "weight": 3,
+        "description": "There's growing evidence that art is good for us, not just enjoyable. The World Health Organization reviewed hundreds of studies and found that engaging with the arts can support mental and physical health. Some doctors in the UK now practise social prescribing, which means referring patients to arts activities alongside conventional care. Digital art makes this even more accessible. You don't need a studio or expensive materials, just a tablet or a phone. So the satisfaction we feel has real benefits for wellbeing.",
+        "content": [
+          {
+            "id": "a3ee54cf-4622-4784-9d06-434c47807247",
+            "name": "WHO Arts and Health Review",
+            "weight": 1,
+            "type": "",
+            "properties": {
+              "icon": "https://images.pexels.com/photos/4884208/pexels-photo-4884208.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+              "title": "WHO Arts and Health Review — Evidence for the benefits",
+              "notes": "In 2019, the WHO Regional Office for Europe published a major review of the evidence on arts and health. It concluded that the arts can play a meaningful role across the whole lifespan, from child development to end-of-life care.\n\n⦿ 2019 scoping review of 900+ publications\n\n⦿ Arts linked to prevention and management of illness\n\n⦿ Supports both mental and physical health",
+              "source_url": ""
+            }
+          },
+          {
+            "id": "47946d6f-adf7-476d-8493-151ac24d1910",
+            "name": "Social Prescribing",
+            "weight": 1,
+            "type": "",
+            "properties": {
+              "icon": "https://images.pexels.com/photos/9155927/pexels-photo-9155927.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+              "title": "Social Prescribing — Art on prescription",
+              "notes": "Social prescribing lets health practitioners connect people with non-clinical activities like art groups. It recognises that creativity and connection are part of being well.\n\n⦿ Practitioners refer patients to community activities\n\n⦿ Includes art classes, choirs and museum visits\n\n⦿ Tackles loneliness and stress",
+              "source_url": "https://en.wikipedia.org/wiki/Social_prescribing"
+            }
+          },
+          {
+            "id": "c6992163-f4b2-4151-bb58-c12d68896ae5",
+            "name": "Digital Art Therapy",
+            "weight": 1,
+            "type": "",
+            "properties": {
+              "icon": "https://images.pexels.com/photos/7023731/pexels-photo-7023731.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+              "title": "Digital Art Therapy — Healing through screens",
+              "notes": "Art therapists are increasingly using digital tools. For some clients, the ability to undo a stroke removes the fear of getting it wrong. That makes it easier to simply express themselves.\n\n⦿ Tablets and apps used in therapeutic settings\n\n⦿ Helpful for people with limited mobility\n\n⦿ Undo function reduces fear of mistakes",
+              "source_url": ""
+            }
+          }
+        ],
+        "icon": "https://images.pexels.com/photos/6816598/pexels-photo-6816598.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+      },
+      {
         "id": "b8f17ad6-7aa5-530e-9fad-bdd9ded9d6c0",
         "name": "Disruption",
         "title": "Disruption",
-        "weight": 20,
+        "weight": 13,
         "description": "Now finally, aside from Art, what are Humans good at? Well, messing things up. Disruption. It's not as negative as you think. In fact since Darwin's time I think we've accepted that evolution requires disruption of the genome. Interestingly, it was also discovered not too long ago that Neural Nets require disruption (in the form of DropOut) to trian efficiently.",
         "content": [
           {
@@ -3299,10 +3481,29 @@
         "a4bc60a9-c605-55fa-b467-f5296de4ca31": {
           "weight": 1
         }
+      },
+      "a4bc60a9-c605-55fa-b467-f5296de4ca31": {
+        "df157ad9-2c6d-4e9a-9e26-3fc784a2036d": {
+          "weight": 1
+        },
+        "4327494d-03f3-4f7d-9953-e721e9736a37": {
+          "weight": 1
+        },
+        "5b136ee9-a484-4b9a-99f3-f5193d56b394": {
+          "weight": 1
+        },
+        "e002b5da-d999-4300-a16e-441be8669c13": {
+          "weight": 1
+        },
+        "cd54d5c4-60fa-4801-a0f7-d01b05420709": {
+          "weight": 1
+        }
       }
     }
   },
   "extensions": {
-    "rendererSpecificProperties": {}
+    "rendererSpecificProperties": {
+      "space": "Default"
+    }
   }
 }

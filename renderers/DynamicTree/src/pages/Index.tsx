@@ -41,11 +41,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Pencil, Settings, FolderOpen, FileText, RefreshCw, LogOut, User, Shield, Eye, Presentation, Search, X, Filter, Landmark, Loader2 } from "lucide-react";
+import { Pencil, Settings, FolderOpen, FileText, RefreshCw, Eye, Presentation, Search, X, Filter, Landmark, Loader2 } from "lucide-react";
 import { MuseumQueryDialog } from "@/components/MuseumQueryDialog";
 import { parsePptx, type PptxParseResult } from "@/lib/pptx-parser";
 import { Progress } from "@/components/ui/progress";
-import { supabase } from "@/integrations/supabase/client";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { isValidImageUrl } from "@/lib/utils";
@@ -56,8 +55,8 @@ import { NodeEditPanel } from "@/components/NodeEditPanel";
 const pressCls =
   "shadow-md transition-all duration-100 active:translate-y-0.5 active:shadow-none active:scale-[0.97] active:brightness-90";
 import { WidgetEditPanel } from "@/components/WidgetEditPanel";
-import { useAuth } from "@/contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
+import { DEFAULT_CLAUDE_MODEL, DEFAULT_OPENAI_MODEL } from "../../shared/generation-keys";
 
 const DEFAULT_KNOWLEDGE_FILE = "knowledge.json";
 
@@ -76,15 +75,22 @@ function IndexContent() {
   const { initializeDfsTraversal, focusNextNode, focusPreviousNode, setFocusedNodeLabel, setFocusSource, setDfsIndexByLabel, filterTerm, setFilterTerm } = useFocus();
   const [isFilterVisible, setIsFilterVisible] = useState(false);
   const { dirHandle, setDirHandle } = useDataFolder();
-  const { user, signOut } = useAuth();
   const navigate = useNavigate();
-  const [isAdmin, setIsAdmin] = useState(false);
   const [topic, setTopic] = useState("");
   const [anthropicKey, setAnthropicKey] = useState(() => {
     try { return localStorage.getItem('anthropic-api-key') || ""; } catch { return ""; }
   });
   const [pexelsKey, setPexelsKey] = useState(() => {
     try { return localStorage.getItem('pexels-api-key') || ""; } catch { return ""; }
+  });
+  const [openaiKey, setOpenaiKey] = useState(() => {
+    try { return localStorage.getItem('openai-api-key') || ""; } catch { return ""; }
+  });
+  const [openaiModel, setOpenaiModel] = useState(() => {
+    try { return localStorage.getItem('openai-model') || DEFAULT_OPENAI_MODEL; } catch { return DEFAULT_OPENAI_MODEL; }
+  });
+  const [claudeModel, setClaudeModel] = useState(() => {
+    try { return localStorage.getItem('claude-model') || DEFAULT_CLAUDE_MODEL; } catch { return DEFAULT_CLAUDE_MODEL; }
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [generateProgress, setGenerateProgress] = useState(0);
@@ -196,22 +202,6 @@ function IndexContent() {
     }
   }, [particleData]);
 
-  // Check if user is admin
-  useEffect(() => {
-    async function checkAdmin() {
-      if (!user) {
-        setIsAdmin(false);
-        return;
-      }
-      const { data } = await supabase
-        .from("user_roles")
-        .select("role")
-        .eq("user_id", user.id)
-        .maybeSingle();
-      setIsAdmin(data?.role === "admin");
-    }
-    checkAdmin();
-  }, [user]);
 
   const collectImagePaths = useCallback((root: KnowledgeNode | undefined): string[] => {
     if (!root) return [];
@@ -1097,10 +1087,6 @@ function IndexContent() {
       return;
     }
     // Keys live in this browser only (incognito and each address such as localhost:5000 start empty)
-    if (!resume && !anthropicKey.trim()) {
-      toast.error("Add your Anthropic API key in Settings (gear icon, top left) before generating. Keys are saved per browser, so incognito windows and new addresses start empty.", { duration: 12000 });
-      return;
-    }
 
     const animateProgressTo = (target: number, durationMs = 900) => {
       return new Promise<void>((resolve) => {
@@ -1195,12 +1181,9 @@ function IndexContent() {
       }
 
       // Start the background job
-      const startResponse = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-knowledge`, {
+      const startResponse = await fetch("/api/generate-knowledge", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           topic,
           sourceText,
@@ -1211,6 +1194,9 @@ function IndexContent() {
           contextNodes: contextNodes.length > 0 ? contextNodes : undefined,
           anthropicKey: anthropicKey.trim() || undefined,
           pexelsKey: pexelsKey.trim() || undefined,
+          claudeModel: claudeModel.trim() || undefined,
+          openaiKey: openaiKey.trim() || undefined,
+          openaiModel: openaiModel.trim() || undefined,
         }),
       });
 
@@ -1239,12 +1225,9 @@ function IndexContent() {
         return new Promise((resolve, reject) => {
           pollInterval = setInterval(async () => {
             try {
-              const statusResponse = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-knowledge`, {
+              const statusResponse = await fetch("/api/generate-knowledge", {
                 method: "POST",
-                headers: {
-                  "Content-Type": "application/json",
-                  "Authorization": `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-                },
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ jobId }),
               });
 
@@ -1560,6 +1543,19 @@ function IndexContent() {
                   <p className="text-xs text-muted-foreground">Saved only in this browser. Used for topic generation.</p>
                 </div>
                 <div className="space-y-2">
+                  <Label htmlFor="claudeModel1">Claude Model</Label>
+                  <Input
+                    id="claudeModel1"
+                    placeholder={DEFAULT_CLAUDE_MODEL}
+                    value={claudeModel}
+                    onChange={(e) => { setClaudeModel(e.target.value); try { localStorage.setItem('claude-model', e.target.value); } catch {} }}
+                    onBlur={() => { if (!claudeModel.trim()) { setClaudeModel(DEFAULT_CLAUDE_MODEL); try { localStorage.setItem('claude-model', DEFAULT_CLAUDE_MODEL); } catch {} } }}
+                    autoComplete="off"
+                    spellCheck={false}
+                  />
+                  <p className="text-xs text-muted-foreground">Anthropic model ID used for generation, e.g. claude-opus-5-5 or claude-sonnet-5-5.</p>
+                </div>
+                <div className="space-y-2">
                   <Label htmlFor="pexelsKey1">Pexels API Key</Label>
                   <Input
                     id="pexelsKey1"
@@ -1569,6 +1565,31 @@ function IndexContent() {
                     onChange={(e) => { setPexelsKey(e.target.value); try { localStorage.setItem('pexels-api-key', e.target.value); } catch {} }}
                     autoComplete="off"
                   />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="openaiKey1">OpenAI API Key</Label>
+                  <Input
+                    id="openaiKey1"
+                    type="password"
+                    placeholder="sk-... (optional)"
+                    value={openaiKey}
+                    onChange={(e) => { setOpenaiKey(e.target.value); try { localStorage.setItem('openai-api-key', e.target.value); } catch {} }}
+                    autoComplete="off"
+                  />
+                  <p className="text-xs text-muted-foreground">Optional. Finds real YouTube videos for some nodes using web search; without it those slots get images.</p>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="openaiModel1">OpenAI Model</Label>
+                  <Input
+                    id="openaiModel1"
+                    placeholder={DEFAULT_OPENAI_MODEL}
+                    value={openaiModel}
+                    onChange={(e) => { setOpenaiModel(e.target.value); try { localStorage.setItem('openai-model', e.target.value); } catch {} }}
+                    onBlur={() => { if (!openaiModel.trim()) { setOpenaiModel(DEFAULT_OPENAI_MODEL); try { localStorage.setItem('openai-model', DEFAULT_OPENAI_MODEL); } catch {} } }}
+                    autoComplete="off"
+                    spellCheck={false}
+                  />
+                  <p className="text-xs text-muted-foreground">Must support the Responses API web_search tool.</p>
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="dataFolder">Knowledge File</Label>
@@ -1809,6 +1830,19 @@ function IndexContent() {
                   <p className="text-xs text-muted-foreground">Saved only in this browser. Used for topic generation.</p>
                 </div>
                 <div className="space-y-2">
+                  <Label htmlFor="claudeModel2">Claude Model</Label>
+                  <Input
+                    id="claudeModel2"
+                    placeholder={DEFAULT_CLAUDE_MODEL}
+                    value={claudeModel}
+                    onChange={(e) => { setClaudeModel(e.target.value); try { localStorage.setItem('claude-model', e.target.value); } catch {} }}
+                    onBlur={() => { if (!claudeModel.trim()) { setClaudeModel(DEFAULT_CLAUDE_MODEL); try { localStorage.setItem('claude-model', DEFAULT_CLAUDE_MODEL); } catch {} } }}
+                    autoComplete="off"
+                    spellCheck={false}
+                  />
+                  <p className="text-xs text-muted-foreground">Anthropic model ID used for generation, e.g. claude-opus-5-5 or claude-sonnet-5-5.</p>
+                </div>
+                <div className="space-y-2">
                   <Label htmlFor="pexelsKey2">Pexels API Key</Label>
                   <Input
                     id="pexelsKey2"
@@ -1818,6 +1852,31 @@ function IndexContent() {
                     onChange={(e) => { setPexelsKey(e.target.value); try { localStorage.setItem('pexels-api-key', e.target.value); } catch {} }}
                     autoComplete="off"
                   />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="openaiKey2">OpenAI API Key</Label>
+                  <Input
+                    id="openaiKey2"
+                    type="password"
+                    placeholder="sk-... (optional)"
+                    value={openaiKey}
+                    onChange={(e) => { setOpenaiKey(e.target.value); try { localStorage.setItem('openai-api-key', e.target.value); } catch {} }}
+                    autoComplete="off"
+                  />
+                  <p className="text-xs text-muted-foreground">Optional. Finds real YouTube videos for some nodes using web search; without it those slots get images.</p>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="openaiModel2">OpenAI Model</Label>
+                  <Input
+                    id="openaiModel2"
+                    placeholder={DEFAULT_OPENAI_MODEL}
+                    value={openaiModel}
+                    onChange={(e) => { setOpenaiModel(e.target.value); try { localStorage.setItem('openai-model', e.target.value); } catch {} }}
+                    onBlur={() => { if (!openaiModel.trim()) { setOpenaiModel(DEFAULT_OPENAI_MODEL); try { localStorage.setItem('openai-model', DEFAULT_OPENAI_MODEL); } catch {} } }}
+                    autoComplete="off"
+                    spellCheck={false}
+                  />
+                  <p className="text-xs text-muted-foreground">Must support the Responses API web_search tool.</p>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="dataFolder2">Knowledge File</Label>

@@ -2,7 +2,7 @@ import { describe, test, expect } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { coerceGeneratedDocument, emptyKnowledgeDocument, parseKnowledgeFile, serializeKnowledgeData } from './knowledge-graph';
-import { schemaToLegacyDocument, toSchemaDocument } from '../../supabase/functions/_shared/knowledge-schema';
+import { schemaToLegacyDocument, toSchemaDocument } from '../../shared/knowledge-schema';
 
 const legacy = {
   seo: { title: 'Test', description: 'Description', prose: 'Intro', custom: 'value' },

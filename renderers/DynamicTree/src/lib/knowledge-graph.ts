@@ -1,5 +1,5 @@
 import type { KnowledgeNode, Widget } from "@/types";
-import { isSchemaDocument, schemaToLegacyDocument, toSchemaDocument } from "../../supabase/functions/_shared/knowledge-schema";
+import { isSchemaDocument, schemaToLegacyDocument, toSchemaDocument } from "../../shared/knowledge-schema";
 
 /**
  * Graph (DAG) representation of a knowledge tree.

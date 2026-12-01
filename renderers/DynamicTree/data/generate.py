@@ -20,8 +20,9 @@ from openai import OpenAI
 MAX_TOKENS = 20000
 MIN_NODES = 30
 MAX_NODES = 60
-JSON_MODEL = "claude-opus-4-1-20250805"  # claude-sonnet-4-5-20250929
-WEB_MODEL = "claude-opus-4-1-20250805"
+JSON_MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
+WEB_MODEL = JSON_MODEL
+OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "gpt-6.2-astra")  # must support the Responses API web_search tool
 PEXELS_API_URL = "https://api.pexels.com/v1/search"
 OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY")
 
@@ -57,7 +58,6 @@ def fix_json_content(content, api_key):
         response = client.messages.create(
                 model=JSON_MODEL,  # You can change this to other models
                 max_tokens=MAX_TOKENS,
-                temperature=0.7,
                 messages=[
                     {
                         "role": "user",
@@ -120,7 +120,6 @@ Return ONLY the JSON content, no explanations or markdown code blocks."""
         response = client.messages.create(
             model=JSON_MODEL,  # You can change this to other models
             max_tokens=MAX_TOKENS,
-            temperature=0.7,
             messages=[
                 {
                     "role": "user",
@@ -299,27 +298,47 @@ def find_youtube_link_scrape(topic: str) -> str:
     return f"https://www.youtube.com/watch?v={video_id}"
 
 
-def get_working_youtube_link_from_query(topic: str, model="gpt-4.1"):
+def get_working_youtube_link_from_query(topic: str, model=OPENAI_MODEL):
     """
-    Uses a ChatGPT model to find a working YouTube video link for the given topic.
-    This relies on models with web access (like gpt-4.1 or gpt-5).
+    Uses an OpenAI model with the Responses API web_search tool to find a real YouTube
+    video for the topic. Returns a watch URL that YouTube confirms is embeddable, or None.
     """
-    client = OpenAI()
-    
-    prompt = f"""
-    Find a working YouTube video link related to the following topic:
-    "{topic}"
+    if not OPENAI_API_KEY:
+        return None
+    client = OpenAI(api_key=OPENAI_API_KEY)
+    try:
+        response = client.responses.create(
+            model=model,
+            tools=[{"type": "web_search"}],
+            input=(
+                f'Search the web for one real, currently available YouTube video about: "{topic}". '
+                "Prefer clear explanatory videos from established channels. Reply with only the full "
+                "https://www.youtube.com/watch?v=... URL of the best match, or NONE if you cannot find one."
+            ),
+        )
+    except Exception as e:
+        print(f"OpenAI video search failed: {e}")
+        return None
 
-    The link must lead to a valid, publicly viewable video on youtube.com.
-    Return only the URL.
-    """
-    
-    response = client.chat.completions.create(
-        model=model,
-        messages=[{"role": "user", "content": prompt}]
-    )
-    
-    return response.choices[0].message.content.strip()
+    text = response.output_text or ""
+    for item in response.output:
+        for part in getattr(item, "content", None) or []:
+            for ann in getattr(part, "annotations", None) or []:
+                if getattr(ann, "url", None):
+                    text += "\n" + ann.url
+    ids = []
+    for vid in re.findall(r"(?:youtube\.com/(?:watch\?(?:[^\s\"'<>]*?&)?v=|embed/|shorts/|live/|v/)|youtu\.be/)([A-Za-z0-9_-]{11})", text):
+        if vid not in ids:
+            ids.append(vid)
+    for vid in ids[:3]:
+        url = f"https://www.youtube.com/watch?v={vid}"
+        try:
+            check = requests.get("https://www.youtube.com/oembed", params={"url": url, "format": "json"}, timeout=10)
+            if check.ok:
+                return url
+        except requests.RequestException:
+            pass
+    return None
 
 def media_insert(topic_json, topic_file, pexels_key):
     """
@@ -341,6 +360,8 @@ def media_insert(topic_json, topic_file, pexels_key):
             elif "youtube.com" in widget_name:
                 if is_youtube_link_broken(widget_name):
                     new_name = find_youtube_link_scrape(widget["prose"])
+                    if new_name is None:
+                        new_name = get_working_youtube_link_from_query(widget.get("title") or widget["prose"][:120])
                     if new_name is not None:
                         widget['name'] = new_name
                 continue

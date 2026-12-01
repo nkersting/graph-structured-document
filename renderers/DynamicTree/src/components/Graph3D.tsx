@@ -891,15 +891,9 @@ async function loadCubeTexture(resolvedUrl: string): Promise<THREE.Texture | nul
     ];
     const relay = async (url: string): Promise<THREE.Texture | null> => {
       try {
-        const cloudUrl = import.meta.env.VITE_SUPABASE_URL;
-        const publicKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-        const response = await fetch(`${cloudUrl}/functions/v1/bm-museum`, {
+        const response = await fetch('/api/bm-museum', {
           method: 'POST',
-          headers: {
-            apikey: publicKey,
-            Authorization: `Bearer ${publicKey}`,
-            'Content-Type': 'application/json',
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'image', url }),
         });
         if (!response.ok) return null;
