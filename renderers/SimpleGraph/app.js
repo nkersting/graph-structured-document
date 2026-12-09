@@ -231,12 +231,15 @@
 
   // ---------------------------------------------------------------- graph view
   //
-  // Force-directed layout on a <canvas>: Barnes–Hut repulsion, spring links, weak centering.
+  // Force-directed layout on a <canvas>: Barnes–Hut repulsion, spring links, weak centering,
+  // and a collision step that keeps node circles from overlapping.
   // It starts from a radial layout of the BFS tree, so it settles quickly even for ~10k nodes.
 
   const PALETTE = ['#4e79a7', '#f28e2b', '#59a14f', '#e15759', '#76b7b2', '#edc948', '#b07aa1', '#ff9da7', '#9c755f', '#bab0ac'];
   const THETA2 = 0.81;             // Barnes–Hut opening criterion (theta = 0.9), squared
   const LINK_DIST = 34;
+  const NODE_GAP = 6;              // minimum empty space kept between two node circles
+  const COLLIDE_PASSES = 3;        // overlap-removal sweeps per simulation tick
   const ALPHA_MIN = 0.002;
   const VELOCITY_KEEP = 0.6;
 
@@ -285,7 +288,7 @@
       G.bias[l] = G.deg[a] / (G.deg[a] + G.deg[b]);
       G.strength[l] = 1 / Math.min(G.deg[a], G.deg[b]);
     }
-    G.charge = N > 2000 ? -30 : N > 300 ? -45 : -90;
+    G.charge = N > 2000 ? -60 : N > 300 ? -90 : -180;
     // Big graphs: fewer, longer simulation bursts between redraws (the radial start is already close).
     G.alphaDecay = 1 - Math.pow(ALPHA_MIN, 1 / (N > 2000 ? 200 : 320));
     G.tickBudget = N > 2000 ? 40 : N > 500 ? 24 : 12;
@@ -447,7 +450,47 @@
       vx[i] *= VELOCITY_KEEP; vy[i] *= VELOCITY_KEEP;
       x[i] += vx[i]; y[i] += vy[i];
     }
+    for (let p = 0; p < COLLIDE_PASSES; p++) if (!collide()) break;
     G.alpha += (0 - G.alpha) * G.alphaDecay;
+  }
+
+  /** Push apart nodes closer than their radii plus NODE_GAP. Repulsion alone treats nodes as points,
+   *  so this is what guarantees space around large ones. Returns whether any pair was moved. */
+  let cHead = new Int32Array(0), cNext = new Int32Array(0);
+  function collide() {
+    const { N, x, y, r, fixed } = G;
+    let maxR = 0;
+    for (let i = 0; i < N; i++) if (r[i] > maxR) maxR = r[i];
+    const cell = 2 * maxR + NODE_GAP; // colliding nodes are always in the same or adjacent cells
+    // Spatial hash: bucket -> linked list of the nodes visited so far.
+    let size = 64; while (size < 2 * N) size *= 2;
+    if (cHead.length !== size) cHead = new Int32Array(size);
+    if (cNext.length < N) cNext = new Int32Array(N);
+    cHead.fill(-1);
+    const bucket = (cx, cy) => (Math.imul(cx, 73856093) ^ Math.imul(cy, 19349663)) & (size - 1);
+    let moved = false;
+    for (let i = 0; i < N; i++) {
+      const cx = Math.floor(x[i] / cell), cy = Math.floor(y[i] / cell);
+      for (let gx = cx - 1; gx <= cx + 1; gx++) for (let gy = cy - 1; gy <= cy + 1; gy++) {
+        for (let j = cHead[bucket(gx, gy)]; j !== -1; j = cNext[j]) {
+          const min = r[i] + r[j] + NODE_GAP;
+          let dx = x[i] - x[j], dy = y[i] - y[j];
+          let d2 = dx * dx + dy * dy;
+          if (d2 >= min * min || (fixed[i] && fixed[j])) continue;
+          if (d2 < 1e-6) { const a = Math.random() * 2 * Math.PI; dx = Math.cos(a) * 1e-3; dy = Math.sin(a) * 1e-3; d2 = 1e-6; }
+          const d = Math.sqrt(d2), push = (min - d) / d;
+          // A node being dragged stays under the pointer; otherwise the smaller node moves more.
+          const ri2 = r[i] * r[i], rj2 = r[j] * r[j];
+          const wi = fixed[i] ? 0 : fixed[j] ? 1 : rj2 / (ri2 + rj2);
+          x[i] += dx * push * wi; y[i] += dy * push * wi;
+          x[j] -= dx * push * (1 - wi); y[j] -= dy * push * (1 - wi);
+          moved = true;
+        }
+      }
+      const b = bucket(Math.floor(x[i] / cell), Math.floor(y[i] / cell));
+      cNext[i] = cHead[b]; cHead[b] = i;
+    }
+    return moved;
   }
 
   // ---- view transform
