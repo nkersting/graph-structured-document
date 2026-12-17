@@ -81,13 +81,13 @@
 \Pages{}
 \Doi{}
 \Notesname{Key Points}
-\note{Linear document formats such as PPT enjoy numerous advantages when converted to a Graph Structured Document (GSD).}
+\note{Linear document formats such as PPT enjoy numerous advantages when converted to a Graph-Structured Document (GSD).}
 \note{A simple GSD schema provides a concrete template for this conversion.}
 \note{GSDs are an efficient and responsible document format choice in the AI-powered Age.}
 \Keywords{ Graph-Structured Documents; knowledge representation; graph-based documents; nonlinear presentations; information visualization; interactive documents; knowledge exploration.}
 
 
-\Abstract{Digital information has for the most part merely reproduced the classical channels for creation, organization, and communication through linearly-structured documents and presentations that confounds content with style. While these formats are effective for sequential communication to bespoke audiences, they can make it difficult to represent and explore information containing multiple relationships, alternative paths, and interconnected concepts for diverse recipients. The
+\Abstract{Digital information has for the most part merely reproduced the classical channels for creation, organization, and communication through linearly-structured documents and presentations that confound content with style. While these formats are effective for sequential communication to bespoke audiences, they can make it difficult to represent and explore information containing multiple relationships, alternative paths, and interconnected concepts for diverse recipients. The
 Graph-Structured Document (GSD) paradigm embodies an alternative approach in which the underlying document is represented as a graph of information nodes, their associated content, and the relationships connecting them. Rather than treating pages or slides as the fundamental structure, a GSD separates the organization of information from the ways in which that information is presented or explored.
 This paper introduces the motivation, conceptual model, and proposed architecture of a GSD. It examines related approaches in nonlinear presentations, mind mapping, knowledge graphs, hypermedia, spatial visualization, and structured publishing. It describes a proposed schema amenable to JSON format and discusses how a shared graph representation could support multiple ways of navigating and presenting the same information.
 We also outline technical and user-oriented evaluation opportunities, including the preservation of content and relationships across representations and the effectiveness of graph-based navigation for information discovery.
@@ -99,14 +99,14 @@ The objective is to establish a research foundation for graph-structured documen
 
 \section{Introduction}
 
-Since Paleolithic times the dominant format for communicating structured information has been fundamentally linear: starting with oral speech as sequences of phonemes, to writing symbols on tablets in a certain direction, to higher organizational principles in books such as sections, chapters and pages. 
+Since Paleolithic times the dominant format for communicating structured information has been fundamentally linear: from oral speech as sequences of phonemes, to writing symbols on tablets in a certain direction, to higher organizational principles in books such as sections, chapters and pages. 
 
 The Digital Age has hardly changed this with the dominant presentation format organizing ideas into "slides." Even when these formats contain hyperlinks, references, or navigation features, which themselves may not be linear (e.g. the World Wide Web \autocite{bernerslee1994www}), their primary reading and presentation experiences generally follow a sequence.
 
 The clear reason for the usefulness and continued dominance of linear communication is that it provides structure and guides an audience through a narrative: everyone loves a story. However, many subjects are not inherently linear.
 Consider a technical topic on "AI Agents." Understanding an agent may involve exploring its architecture, planning, memory, tool usage, execution, and evaluation. These concepts are interconnected. A reader interested in memory may want to understand its relationship to planning, while another reader may want to begin with tool calling or execution. It is very difficult, if not counterproductive, to force such a topic into a linear narrative.
 
-Even when such a narrative is desirable, however, as in a conventional presentation,  the author must choose a particular sequence of slides. Alternative explanations or presentations to different audiences then often require additional slides, repeated content, or completely different format.
+Even when such a narrative is desirable, however, as in a conventional presentation,  the author must choose a particular sequence of slides. Alternative explanations or presentations to different audiences then often require additional slides, repeated content, or a completely different format.
 
 We propose that the underlying information in this and many other traditional linear formats may be better represented as a network of concepts and relationships.
 This leads to a central question:
@@ -347,7 +347,7 @@ Strengths:
 	\item Interactive presentation experiences.
 \end{itemize}
     
-Like with Mind Maps, spatial visualization describes how information is displayed in 2D/3D. In the GSD paradigm, the focus is rather on how information is structurally represented before a renderer determines how it should be displayed. A GSD renderer could potentially use spatial or three-dimensional visualization without tying the underlying document model to that visual format.
+As with Mind Maps, spatial visualization describes how information is displayed in 2D/3D. In the GSD paradigm, the focus is rather on how information is structurally represented before a renderer determines how it should be displayed. A GSD renderer could potentially use spatial or three-dimensional visualization without tying the underlying document model to that visual format.
 
 \subsection{Interactive Storytelling and Data-Driven Presentations}
 Examples include Flourish \autocite{flourish}, Tableau Stories \autocite{tableaustories}, and scrollytelling approaches used in digital journalism \autocite{segel2010narrative}. These systems combine narrative, visualization, and interactive exploration.
@@ -441,7 +441,7 @@ Of course some categories overlap. Systems may belong to more than one category,
 \subsection{Graph as the Underlying Document Representation}
 
 The central idea behind GSD is that a complex subject can be represented as a graph of interconnected information.
-Rather than defining the document primarily as a sequence of pages or slides, GSD represents information units as nodes; relationships between information units as edges; associated material as structured content within nodes.
+Rather than defining the document primarily as a sequence of pages or slides, GSD represents information units as nodes; relationships between information units as edges; and associated material as structured content within nodes.
 While a general knowledge graph could express the same, a GSD also contains document-level information as metadata and renderer-specific information through extensions. The GSD graph becomes the underlying representation from which different views and presentation paths can be constructed.
 
 
@@ -488,17 +488,17 @@ Some comments on the various schema elements are in order:
 \begin{itemize}
 \item \textbf{Schema version}: The schemaVersion field identifies the schema version and provides a foundation for managing future changes.
 \item \textbf{Document metadata}: The document object contains id, title, description, language, and metadata for additional bespoke attributes. This provides identity and descriptive context for the document.
-\item \textbf{Graph structure}: the central element of a GSD, the graph object contains a rootNodeId, nodes[], and edges{}. While not strictly required from a graph structure point of view, the root node identifies the graph's 'starting point,' useful for example in certain rendering schemes that need to visually 'start somewhere' in a standardized way.   Nodes represent information units, while edges represent connections between them. Each node must have an id, name, weight, description, optional icon, optional position, content[], and metadata again for additional bespoke attributes. With the exception of the id, which must have a concrete value for graph definition purposes, the other attributes can assume default values (e.g. empty string). Content can consist of multiple items, each including an id, name, weight, type, and other properties.  Roughly speaking, you might think of a node like a PowerPoint slide: it has its own identity and also contains content information in various forms (text, images, videos, etc.). In a typical adjacency map format, edges are represented through source and target keys (undirected if another edge has same target and source switched), with properties such as weight and an optional relation. Notice the repeated presence of weight attributes which are needed to assign relative importance to nodes, contents, and edges which otherwise cannot be expressed, and enable effective visualization, for example.   These connection and weight allowances emphasize the generality beyond a traditional knowledge graph. 
+\item \textbf{Graph structure}: the central element of a GSD, the graph object contains a rootNodeId, nodes[], and edges\{\}. While not strictly required from a graph structure point of view, the root node identifies the graph's 'starting point,' useful for example in certain rendering schemes that need to visually 'start somewhere' in a standardized way.   Nodes represent information units, while edges represent connections between them. Each node must have an id, name, weight, description, optional icon, optional position, content[], and metadata again for additional bespoke attributes. With the exception of the id, which must have a concrete value for graph definition purposes, the other attributes can assume default values (e.g. empty string). Content can consist of multiple items, each including an id, name, weight, type, and other properties.  Roughly speaking, you might think of a node like a PowerPoint slide: it has its own identity and also contains content information in various forms (text, images, videos, etc.). In a typical adjacency map format, edges are represented through source and target keys (undirected if another edge exists with target and source switched), with properties such as weight and an optional relation. Notice the repeated presence of weight attributes, which are needed to assign relative importance to nodes, contents, and edges that otherwise cannot be expressed, and which enable effective visualization, for example.   These connection and weight allowances emphasize the generality beyond a traditional knowledge graph. 
 
-\item \textbf{Extensions}: The extensions section provides a place for renderer-specific properties, i.e., "how to visualize the GSD?" The philosophy is that a renderer may need additional information for layout or display without requiring every renderer-specific property to become part of the shared document structure. An example might be specific directives to embed the graph nodes as positions on the surface of the Earth to be displayed in a 3D visualizer setup if it were describing, for example, the position of historical artifacts\footnote{This a real example in the repository, showing origins of coins in the British Museum \autocite{history}.}.
+\item \textbf{Extensions}: The extensions section provides a place for renderer-specific properties, i.e., "how to visualize the GSD?" The philosophy is that a renderer may need additional information for layout or display without requiring every renderer-specific property to become part of the shared document structure. An example might be specific directives to embed the graph nodes as positions on the surface of the Earth to be displayed in a 3D visualizer setup if it were describing, for example, the position of historical artifacts\footnote{This is a real example in the repository, showing origins of coins in the British Museum \autocite{history}.}.
 \item \textbf{Minimal Structure}: The proposed schema may not be ideal, but at least strives to introduce as little enforced structure as possible while guiding the application towards responsible communication. Thus while one could do away with some node or content attributes and put everything into a string, that would leave too much ambiguity on how to parse essential information such as how important this node is (weight), or what kind of content it is (text, image, video?), or where it comes from (source url). Probably further optimization is possible, but we believe the proposed schema is close to minimal.
 \end{itemize}
 
 
 
 \section{Additional Advantages in the AI Era}
-A document structured as according to the above GSD schema enjoys several other advantages in the present age of ubiquitous AI relative to the various traditional linear formats, most conspicuously of which is free text. First of all, the fact that GSDs are graph-structured makes them (de)composable, allowing targeted generation/analysis with AI tooling. For example, one can divide work among AI agents on the contents of various subgraphs with little need to coordinate agreement, something not easily done with free text (shared nodes or edges between subgraphs may still require some coordination). Secondly, the fact that content carries a `source url' supports provenance and traceability, and in turn accountability and explainability, all tenets of a Responsible AI programme, although a source url does not by itself guarantee accountability. While large language models (LLMs) \autocite{brown2020gpt3} trained on free text will always suffer a `hallucination' problem \autocite{ji2023hallucination} giving inherent non-explainability, models trained on GSDs could carry the provenance forward to their outputs, providing source origins that may alleviate this problem, an opportunity for further exploration. Finally, and while again GSDs separate content from stylistic rendering, the true informational content of a document can be factored out from its presentation format or style: we could train LLMs on 
- what the document is really saying, aside from its stylistic presentation which can confound semantics. This also provides for more flexible AI outputs, for the rendering (language, style, etc.) are separated from informational content. And while we have focused on free text as the canonical example of a linear format, any other linear format such as PPT would be similarly applicable.
+A document structured according to the above GSD schema enjoys several other advantages in the present age of ubiquitous AI relative to the various traditional linear formats, the most conspicuous of which is free text. First of all, the fact that GSDs are graph-structured makes them (de)composable, allowing targeted generation/analysis with AI tooling. For example, one can divide work among AI agents on the contents of various subgraphs with little need to coordinate agreement, something not easily done with free text (shared nodes or edges between subgraphs may still require some coordination). Secondly, the fact that content carries a `source url' supports provenance and traceability, and in turn accountability and explainability, all tenets of a Responsible AI programme, although a source url does not by itself guarantee accountability. While large language models (LLMs) \autocite{brown2020gpt3} trained on free text will always suffer a `hallucination' problem \autocite{ji2023hallucination} giving inherent non-explainability, models trained on GSDs could carry the provenance forward to their outputs, providing source origins that may alleviate this problem, an opportunity for further exploration. Finally, since again GSDs separate content from stylistic rendering, the true informational content of a document can be factored out from its presentation format or style: we could train LLMs on 
+ what the document is really saying, aside from its stylistic presentation which can confound semantics. This also provides for more flexible AI outputs, for the rendering (language, style, etc.) is separated from informational content. And while we have focused on free text as the canonical example of a linear format, any other linear format such as PPT would be similarly applicable.
 
 
 \section{Evaluation Framework}
@@ -530,7 +530,7 @@ Manual intervention       & Number and type of corrections required \\
 \end{tabular}
 \end{table}
 
-Of particular interest is what information is preserved, transformed, or lost when a graph-structured document is projected into a linear presentation, or vice versa? Since these tasks can be tedious for a human to perform and are naturally suited to an AI agent, it is crucial to check the output for any quality issues. 
+Of particular interest is what information is preserved, transformed, or lost when a graph-structured document is projected into a linear presentation, or vice versa. Since these tasks can be tedious for a human to perform and are naturally suited to an AI agent, it is crucial to check the output for any quality issues. 
 
 
 For example, a PowerPoint presentation may retain the content of selected nodes but not all cross-links between them. This is not necessarily a failure: a linear presentation has a different communication objective. However, the transformation should make such differences visible and measurable.
@@ -538,11 +538,11 @@ The evaluation should distinguish between content preservation, structural relat
 
 
 \subsection{Navigation Evaluation: Information Discovery}
-A second evaluation could investigate whether graph-based navigation supports particular information-finding tasks. Comparing for example context from a PowerPoint versus GSD given to a human presenter either with or without an AI-assistant chat environment,  participants could be given tasks such as:
+A second evaluation could investigate whether graph-based navigation supports particular information-finding tasks. To compare, for example, context from a PowerPoint versus a GSD given to a human presenter either with or without an AI-assistant chat environment,  participants could be given tasks such as:
 \begin{enumerate}
 \item Locate the explanation of a concept.
-\item Answer ad hoc questions in real-time referring to the appropriate content.
-\item Extend the content in real-time to cover additional side-topics or caveats.
+\item Answer ad hoc questions in real time referring to the appropriate content.
+\item Extend the content in real time to cover additional side-topics or caveats.
 \item Look for any inconsistencies or gaps in content.
 \end{enumerate}
     
@@ -579,7 +579,7 @@ In September 2025 one of the authors gave a live talk \autocite{informs} in a GS
 
 The choice of this rendering fit the technical, free-form and experimental vibe of the venue, giving participants a taste of something new beyond the usual PowerPoint. It also proved effective in displaying both the whole talk at once in the 2D aerial-view inset, while also focusing on the present node with its surrounding animated content 'widgets', captivating audience attention. 
 
-Another advantage of this format was the ease in which the presenter could forgo whole sub-branches or leaves, visually weighted to suggest footnote or parenthetical status, while still making them available to the audience in the right perspective for follow-up questions.  
+Another advantage of this format was the ease with which the presenter could forgo whole sub-branches or leaves, visually weighted to suggest footnote or parenthetical status, while still making them available to the audience in the right perspective for follow-up questions.  
 
 And while this rendering might not fit all tastes, the fact that it is GSD-based means it is readily expressed in other renderings such as a simple graph or directory-type/wiki tree (Figure~\ref{fig:renderings}a-b). 
 
@@ -589,7 +589,7 @@ Graph-Structured Documents explore a different way of thinking about digital doc
 
 The proposed GSD schema provides a foundation for representing document metadata, graph nodes, edges, structured node content, and renderer-specific extensions. This representation can serve as a reusable source for multiple ways of organizing, navigating, and communicating the same information. 
 
-While existing systems have already explored many relevant capabilities, including nonlinear presentations, mind maps, knowledge graphs, hypermedia, and structured publishing. GSD relates to these approaches and synthesizes them into a combination of graph structure, associated content, and renderer separation. Whether a GSD is more appropriate for a given communication need depends on the context and situation, best answered with evaluation-based metrics. 
+While existing systems have already explored many relevant capabilities, including nonlinear presentations, mind maps, knowledge graphs, hypermedia, and structured publishing, GSD relates to these approaches and synthesizes them into a combination of graph structure, associated content, and renderer separation. Whether a GSD is more appropriate for a given communication need depends on the context and situation, best answered with evaluation-based metrics. 
 
 As a new standard for recording information, however, we believe the community will benefit from maintaining GSD versions of linear documents for the sake of accessibility/reusability, provenance and accountability, all key tenets of Responsible AI. 
 
